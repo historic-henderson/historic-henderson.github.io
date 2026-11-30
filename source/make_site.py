@@ -5,7 +5,8 @@ Usage: python3 make_site.py"""
 import json, os, shutil, html
 from tour import ALL, EXTRA, SECTIONS
 
-SUGGEST_URL = ""   # set to a Google Form link to show "Suggest a correction"
+# Google Form pre-filled link; the stop is appended to it on each stop page.
+SUGGEST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc1IK3muG_7dr9ydm2hE31c2ZPe62aEvZ38hz385lx1rSWHCQ/viewform?usp=pp_url&entry.371547179="
 TOWN = "Henderson, MN 56044"
 
 # ---- schematic map coordinates (north up, river on the right/east, not to scale) ----
@@ -180,7 +181,7 @@ function home(){
  h+=`<h2 class="sech">Before you go</h2><p class="secsub">A closing thought about Main Street.</p><ul class="list"><li><a href="#thanks"><span class="badge">♥</span><span><b>The Third Place</b><span class="sub">Closing story</span></span></a></li></ul>`;
  h+=foot();app.innerHTML=h;wire(w.audio);
 }
-function foot(){return `<p class="foot">Narration is AI-generated. History drawn from local newspapers and Henderson histories; business details change, so call ahead.${SUGGEST?` <a href="${SUGGEST}" target="_blank" rel="noopener">Suggest a correction</a>.`:''}</p><div class="install" id="inst"><button class="btn secondary full" id="instb">Install this tour on your phone</button></div>`}
+function foot(){return `<p class="foot">Narration is AI-generated. History drawn from local newspapers and Henderson histories; business details change, so call ahead.${SUGGEST?` Spot a mistake or know more? <a href="${SUGGEST}" target="_blank" rel="noopener">Suggest a correction</a>.`:''}</p><div class="install" id="inst"><button class="btn secondary full" id="instb">Install this tour on your phone</button></div>`}
 function thanks(){const t=EXTRA.thanks;app.innerHTML=topbar('')+`<div class="hero"><span class="badge">♥</span><div><div class="kicker">Closing story</div><h1>${esc(t.name)}</h1></div></div><div class="meta">&nbsp;</div>`+player(t.audio,t.name)+
  `<div class="card"><details><summary>Read the story</summary><div class="transcript">${t.script.map(p=>`<p>${esc(p)}</p>`).join('')}</div></details></div><div class="nav"><a class="btn primary full" href="#">All stops</a></div>`+foot();wire(t.audio)}
 function stop(s){
@@ -193,7 +194,7 @@ function stop(s){
  `<div class="card"><details><summary>Read the story</summary><div class="transcript">${s.script.map(p=>`<p>${esc(p)}</p>`).join('')}</div></details></div>`+
  (s.nxt?`<div class="next"><b>Next:</b> ${esc(s.nxt)}</div>`:'')+
  `<div class="nav">${prev?`<a class="btn secondary" href="#${prev.slug}">← ${prev.code}</a>`:'<span></span>'}${next?`<a class="btn primary" href="#${next.slug}">${next.code} →</a>`:`<a class="btn primary" href="#">All stops</a>`}
- <a class="btn secondary full" href="${s.map}" target="_blank" rel="noopener">Walking directions (Google Maps)</a><a class="btn secondary full" href="#map/${s.slug}">Show on map</a></div>`+foot();
+ <a class="btn secondary full" href="${s.map}" target="_blank" rel="noopener">Walking directions (Google Maps)</a><a class="btn secondary full" href="#map/${s.slug}">Show on map</a>${SUGGEST?`<a class="btn secondary full" href="${SUGGEST}${encodeURIComponent(s.code+' · '+s.name+' ('+s.addr+')')}" target="_blank" rel="noopener">Suggest a correction for this stop</a>`:''}</div>`+foot();
  wire(s.audio);
 }
 function mapView(here){setTimeout(()=>{const w=document.querySelector('.mapwrap');if(!w)return;const s=by[here];const x=s?s.x:700;w.scrollLeft=Math.max(0,(x-(%VBX%))*1100/%VBW%-w.clientWidth/2)},0);app.innerHTML=topbar('map')+`<div class="kicker">Map</div><h1 class="serif" style="font-size:30px;margin:4px 0">Tour map</h1><p class="secsub">Tap a numbered dot to open that stop. Main Street runs from the river (east) to the Outpost (west).</p>`+mapSvg(here)+foot()}

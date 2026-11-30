@@ -2,7 +2,7 @@
 
 A self-guided audio walking tour of Henderson, Minnesota. It covers Main Street, the parks and churches beyond Main, and fifteen historic homes.
 
-- **Live site:** served by GitHub Pages from the `main` branch.
+- **Live site:** https://historic-henderson.github.io/ (GitHub Pages, `main` branch)
 - **Link to one stop:** add `#<stop-id>` to the site address, for example `#417-main`.
 - **Install on a phone:**
   - Android (Chrome): tap **Install**.

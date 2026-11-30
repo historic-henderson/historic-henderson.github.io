@@ -1,7 +1,7 @@
 """'Plan your visit' page. Each section: (heading, list of bullet strings). Plain text; **bold** is allowed."""
 VISIT = [
  ("How long it takes", [
-   "**Main Street (M1–M25):** about an hour on foot, with about 45 minutes of stories. It's a flat walk of several blocks.",
+   "**Main Street (M1–M25):** about an hour on foot, with about 45 minutes of stories. It's a gentle walk of several blocks.",
    "**Beyond Main (B1–B10):** about an hour and a half. The stops are spread across town, so a bike or car helps for the cemetery and Allanson's Park.",
    "**Historic Homes (H1–H15):** about an hour, with about 20 minutes of stories.",
    "You can start anywhere and skip around. Every stop works on its own.",
@@ -18,7 +18,7 @@ VISIT = [
    "**During Tuesday Roll-Ins,** portable toilets are set up near Evolution Shirts (307 Main) and City Hall (600 Main).",
  ]),
  ("Getting around", [
-   "**Main Street** is flat with sidewalks, good for strollers and wheelchairs.",
+   "**Main Street** has sidewalks and only a slight grade, so it works for strollers and wheelchairs. Many of the historic buildings don't have accessible entrances, so some stops are best enjoyed from outside.",
    "**Hills:** School Hill (N. Eighth St), Fort Road up to the cemetery, and the climb to Allanson's Park are steep.",
    "**The Hummingbird Trail** from Bender Park is paved and wheelchair accessible, about 7.5 miles to Blakeley. A paved loop also runs from downtown past the library to Allanson's Park.",
    "**Bikes and e-bikes** can be rented at the Outpost (781 Main), April through October.",

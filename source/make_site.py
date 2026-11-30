@@ -5,6 +5,7 @@ Usage: python3 make_site.py"""
 import json, os, shutil, html
 from tour import ALL, EXTRA, SECTIONS
 from visit_info import VISIT
+from things_to_do import THINGS
 
 # Google Form pre-filled link; the stop is appended to it on each stop page.
 SUGGEST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc1IK3muG_7dr9ydm2hE31c2ZPe62aEvZ38hz385lx1rSWHCQ/viewform?usp=pp_url&entry.371547179="
@@ -82,8 +83,9 @@ a{color:var(--brick)}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 12px;border-bottom:2px solid var(--ink);margin-bottom:16px}
 .top a{font-weight:700;text-decoration:none;font-size:15px;padding:10px 2px}
-.tabs{display:flex;gap:6px}
-.tabs a{padding:8px 12px;border-radius:999px;background:var(--tan);color:var(--ink)}
+.tabs{display:flex;gap:5px}
+.tabs a{padding:8px 10px;border-radius:999px;background:var(--tan);color:var(--ink);white-space:nowrap;font-size:14px}
+.top>a{white-space:nowrap}
 .tabs a.on{background:var(--ink);color:#fff}
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 6px;border-radius:22px;background:var(--brick);color:#fff;font:700 15px system-ui,sans-serif;flex:none}
 .badge.beyond{background:var(--olive)} .badge.homes{background:var(--plum)}
@@ -141,12 +143,13 @@ svg.map{display:block;max-width:none;width:1100px;height:auto}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:10px 2px 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .install{display:none;margin-top:14px}
+.list .item{display:flex;gap:13px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:64px}
 .vlist{margin:0;padding-left:20px}.vlist li{margin:6px 0;line-height:1.5}
 @media (prefers-reduced-motion:no-preference){.list a,.btn{transition:transform .08s} .list a:active,.btn:active{transform:scale(.98)}}
 """
 
 JS = r"""
-const VISIT=%VISIT%, SECS=%SECS%, STOPS=%DATA%, EXTRA=%EXTRA%, SUGGEST=%SUGGEST%;
+const VISIT=%VISIT%, THINGS=%THINGS%, SECS=%SECS%, STOPS=%DATA%, EXTRA=%EXTRA%, SUGGEST=%SUGGEST%;
 const by=Object.fromEntries(STOPS.map(s=>[s.slug,s]));
 const app=document.getElementById('app'), audio=document.getElementById('audio');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -167,7 +170,7 @@ function wire(src){
  sp.onclick=()=>{rate=rate===1?1.25:rate===1.25?1.5:1;audio.playbackRate=rate;sp.textContent=rate+'×'};
  audio.playbackRate=rate;upd();
 }
-function topbar(active){return `<div class="top"><a href="#">Henderson Tour</a><nav class="tabs"><a href="#" class="${active==='list'?'on':''}">Stops</a><a href="#map" class="${active==='map'?'on':''}">Map</a><a href="#visit" class="${active==='visit'?'on':''}">Visit</a></nav></div>`}
+function topbar(active){return `<div class="top"><a href="#">Henderson</a><nav class="tabs"><a href="#" class="${active==='list'?'on':''}">Stops</a><a href="#map" class="${active==='map'?'on':''}">Map</a><a href="#visit" class="${active==='visit'?'on':''}">Visit</a><a href="#do" class="${active==='do'?'on':''}">To do</a></nav></div>`}
 function mapSvg(here){
  const dots=STOPS.map(s=>`<a href="#${s.slug}" class="dot ${s.sec} ${s.slug===here?'here':''}" aria-label="${esc(s.code+' '+s.name)}"><circle cx="${s.x}" cy="${s.y}" r="${s.slug===here?21:17}"/><text x="${s.x}" y="${s.y+4.5}" text-anchor="middle">${s.code}</text></a>`).join('');
  return `<div class="mapwrap"><svg class="map" viewBox="%VBX% 0 %VBW% 720" width="%VBW%" height="720" role="img" aria-label="Schematic map of tour stops">
@@ -204,9 +207,14 @@ function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
 function visit(){app.innerHTML=topbar('visit')+`<div class="kicker">Before you go</div><h1 class="serif" style="font-size:34px;margin:4px 0 6px">Plan your visit</h1><p class="secsub">Everything you need for a good walk in Henderson.</p>`+
  VISIT.map(([h,items])=>`<div class="card"><h3 class="serif" style="font-size:22px;margin:0 0 6px">${esc(h)}</h3><ul class="vlist">${items.map(i=>`<li>${md(i)}</li>`).join('')}</ul></div>`).join('')+
  `<div class="nav"><a class="btn primary full" href="#">See all stops</a><a class="btn secondary full" href="#map">Open the map</a></div>`+foot()}
+function todo(){app.innerHTML=topbar('do')+`<div class="kicker">While you're here</div><h1 class="serif" style="font-size:34px;margin:4px 0 6px">Things to do</h1><p class="secsub">Places to eat, shop and explore along the tour and nearby. Hours change, so call ahead.</p>`+
+ THINGS.map(([h,items])=>`<h2 class="sech" style="font-size:23px">${esc(h)}</h2><ul class="list">`+items.map(t=>{const st=t.stop&&by[t.stop];const href=st?`#${t.stop}`:(t.url||'');const ext=!st&&t.url;
+  const inner=`${st?`<span class="badge ${st.sec}">${st.code}</span>`:''}<span><b>${esc(t.name)}</b><span class="sub" style="font-weight:400;color:var(--ink)">${esc(t.what)}</span><span class="sub">${esc(t.where)}${ext?' · website ↗':''}</span></span>`;
+  return `<li>${href?`<a href="${href}"${ext?' target="_blank" rel="noopener"':''}>${inner}</a>`:`<div class="item">${inner}</div>`}</li>`}).join('')+'</ul>').join('')+
+ `<div class="nav"><a class="btn primary full" href="#visit">Plan your visit</a></div>`+foot()}
 function route(){
  const h=decodeURIComponent(location.hash.slice(1));
- if(h==='map'||h.startsWith('map/'))mapView(h.split('/')[1]);else if(h==='thanks')thanks();else if(h==='visit')visit();else if(by[h])stop(by[h]);else home();
+ if(h==='map'||h.startsWith('map/'))mapView(h.split('/')[1]);else if(h==='thanks')thanks();else if(h==='visit')visit();else if(h==='do')todo();else if(by[h])stop(by[h]);else home();
  window.scrollTo(0,0);setupInstall();
 }
 let deferred=null;
@@ -216,7 +224,7 @@ window.addEventListener('hashchange',route);route();
 """
 
 def page(pwa):
-    js = (JS.replace("%VISIT%", json.dumps(VISIT, ensure_ascii=False)).replace("%SECS%", json.dumps(secs)).replace("%DATA%", json.dumps(data, ensure_ascii=False))
+    js = (JS.replace("%VISIT%", json.dumps(VISIT, ensure_ascii=False)).replace("%THINGS%", json.dumps(THINGS, ensure_ascii=False)).replace("%SECS%", json.dumps(secs)).replace("%DATA%", json.dumps(data, ensure_ascii=False))
             .replace("%EXTRA%", json.dumps(extra, ensure_ascii=False)).replace("%SUGGEST%", json.dumps(SUGGEST_URL))
             .replace("%STREETS%", STREETS).replace("%ROADS%", ROADS).replace("%VBX%", f"{MINX:.0f}").replace("%VBW%", f"{VBW:.0f}").replace("</", "<\\/"))
     head = ""

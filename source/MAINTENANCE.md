@@ -13,6 +13,7 @@ The live site is https://historic-henderson.github.io/. It is served by GitHub P
 | `source/tour_data_main1.py`, `tour_data_main2.py` | Main Street stops (M1–M25). |
 | `source/tour_data_beyond.py` | Beyond Main stops (B1–B10), plus the welcome and closing narration. |
 | `source/tour_data_homes.py` | Historic Homes (H1–H15). |
+| `source/things_to_do.py` | The "Things to do" page: places to eat, shop and explore, nearby attractions and annual events. |
 | `source/visit_info.py` | The "Plan your visit" page: time per walk, parking, restrooms, getting around, events. |
 | `source/tour.py` | Puts the sections together. `SAY` holds pronunciations for the narrator, such as Schuette's → "Shooties". |
 | `source/make_site.py` | Builds `index.html` and `sw.js` in the repository root. |
@@ -59,7 +60,7 @@ Each stop is a `dict` with these fields:
 
 ## Yearly business check (every April)
 
-For every stop that has a `today` card:
+For every stop that has a `today` card, and every entry in `source/things_to_do.py` and `source/visit_info.py` (businesses, restrooms, hours, links):
 
 1. Look up whether the business is still there, and check its name, phone number and any hours mentioned. Use web search, Google Maps listings, the business's own site and Facebook page, and the city or Chamber listings.
 2. Sort each stop into one of three groups:

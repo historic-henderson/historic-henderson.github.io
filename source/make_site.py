@@ -4,6 +4,7 @@
 Usage: python3 make_site.py"""
 import json, os, shutil, html
 from tour import ALL, EXTRA, SECTIONS
+from visit_info import VISIT
 
 # Google Form pre-filled link; the stop is appended to it on each stop page.
 SUGGEST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc1IK3muG_7dr9ydm2hE31c2ZPe62aEvZ38hz385lx1rSWHCQ/viewform?usp=pp_url&entry.371547179="
@@ -140,11 +141,12 @@ svg.map{display:block;max-width:none;width:1100px;height:auto}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:10px 2px 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .install{display:none;margin-top:14px}
+.vlist{margin:0;padding-left:20px}.vlist li{margin:6px 0;line-height:1.5}
 @media (prefers-reduced-motion:no-preference){.list a,.btn{transition:transform .08s} .list a:active,.btn:active{transform:scale(.98)}}
 """
 
 JS = r"""
-const SECS=%SECS%, STOPS=%DATA%, EXTRA=%EXTRA%, SUGGEST=%SUGGEST%;
+const VISIT=%VISIT%, SECS=%SECS%, STOPS=%DATA%, EXTRA=%EXTRA%, SUGGEST=%SUGGEST%;
 const by=Object.fromEntries(STOPS.map(s=>[s.slug,s]));
 const app=document.getElementById('app'), audio=document.getElementById('audio');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -165,7 +167,7 @@ function wire(src){
  sp.onclick=()=>{rate=rate===1?1.25:rate===1.25?1.5:1;audio.playbackRate=rate;sp.textContent=rate+'×'};
  audio.playbackRate=rate;upd();
 }
-function topbar(active){return `<div class="top"><a href="#">Henderson Tour</a><nav class="tabs"><a href="#" class="${active==='list'?'on':''}">Stops</a><a href="#map" class="${active==='map'?'on':''}">Map</a></nav></div>`}
+function topbar(active){return `<div class="top"><a href="#">Henderson Tour</a><nav class="tabs"><a href="#" class="${active==='list'?'on':''}">Stops</a><a href="#map" class="${active==='map'?'on':''}">Map</a><a href="#visit" class="${active==='visit'?'on':''}">Visit</a></nav></div>`}
 function mapSvg(here){
  const dots=STOPS.map(s=>`<a href="#${s.slug}" class="dot ${s.sec} ${s.slug===here?'here':''}" aria-label="${esc(s.code+' '+s.name)}"><circle cx="${s.x}" cy="${s.y}" r="${s.slug===here?21:17}"/><text x="${s.x}" y="${s.y+4.5}" text-anchor="middle">${s.code}</text></a>`).join('');
  return `<div class="mapwrap"><svg class="map" viewBox="%VBX% 0 %VBW% 720" width="%VBW%" height="720" role="img" aria-label="Schematic map of tour stops">
@@ -175,7 +177,7 @@ function mapSvg(here){
 function home(){
  const w=EXTRA.welcome;
  let h=topbar('list')+`<section class="intro"><div class="kicker">Self-guided audio walking tour</div><h1>Historic Henderson</h1>
- <p>Walk the brick blocks of a river town founded in 1852. Tap a stop to listen, or scan the sign at each building.</p></section>`+player(w.audio,'Start here: Welcome to Henderson');
+ <p>Walk the brick blocks of a river town founded in 1852. Tap a stop to listen, or scan the sign at each building.</p></section>`+player(w.audio,'Start here: Welcome to Henderson')+`<a class="btn secondary full" style="margin-top:12px" href="#visit">Plan your visit: time, parking, restrooms</a>`;
  for(const sec of SECS){h+=`<h2 class="sech">${esc(sec.title)}</h2><p class="secsub">${esc(sec.sub)}</p><ul class="list">`+
    STOPS.filter(s=>s.sec===sec.key).map(s=>`<li><a href="#${s.slug}"><span class="badge ${s.sec}">${s.code}</span><span><b>${esc(s.name)}</b><span class="sub">${esc(s.addr)}${s.private?' · private':''}</span></span></a></li>`).join('')+'</ul>'}
  h+=`<h2 class="sech">Before you go</h2><p class="secsub">A closing thought about Main Street.</p><ul class="list"><li><a href="#thanks"><span class="badge">♥</span><span><b>The Third Place</b><span class="sub">Closing story</span></span></a></li></ul>`;
@@ -198,9 +200,13 @@ function stop(s){
  wire(s.audio);
 }
 function mapView(here){setTimeout(()=>{const w=document.querySelector('.mapwrap');if(!w)return;const s=by[here];const x=s?s.x:700;w.scrollLeft=Math.max(0,(x-(%VBX%))*1100/%VBW%-w.clientWidth/2)},0);app.innerHTML=topbar('map')+`<div class="kicker">Map</div><h1 class="serif" style="font-size:30px;margin:4px 0">Tour map</h1><p class="secsub">Tap a numbered dot to open that stop. Main Street runs from the river (east) to the Outpost (west).</p>`+mapSvg(here)+foot()}
+function md(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function visit(){app.innerHTML=topbar('visit')+`<div class="kicker">Before you go</div><h1 class="serif" style="font-size:34px;margin:4px 0 6px">Plan your visit</h1><p class="secsub">Everything you need for a good walk in Henderson.</p>`+
+ VISIT.map(([h,items])=>`<div class="card"><h3 class="serif" style="font-size:22px;margin:0 0 6px">${esc(h)}</h3><ul class="vlist">${items.map(i=>`<li>${md(i)}</li>`).join('')}</ul></div>`).join('')+
+ `<div class="nav"><a class="btn primary full" href="#">See all stops</a><a class="btn secondary full" href="#map">Open the map</a></div>`+foot()}
 function route(){
  const h=decodeURIComponent(location.hash.slice(1));
- if(h==='map'||h.startsWith('map/'))mapView(h.split('/')[1]);else if(h==='thanks')thanks();else if(by[h])stop(by[h]);else home();
+ if(h==='map'||h.startsWith('map/'))mapView(h.split('/')[1]);else if(h==='thanks')thanks();else if(h==='visit')visit();else if(by[h])stop(by[h]);else home();
  window.scrollTo(0,0);setupInstall();
 }
 let deferred=null;
@@ -210,7 +216,7 @@ window.addEventListener('hashchange',route);route();
 """
 
 def page(pwa):
-    js = (JS.replace("%SECS%", json.dumps(secs)).replace("%DATA%", json.dumps(data, ensure_ascii=False))
+    js = (JS.replace("%VISIT%", json.dumps(VISIT, ensure_ascii=False)).replace("%SECS%", json.dumps(secs)).replace("%DATA%", json.dumps(data, ensure_ascii=False))
             .replace("%EXTRA%", json.dumps(extra, ensure_ascii=False)).replace("%SUGGEST%", json.dumps(SUGGEST_URL))
             .replace("%STREETS%", STREETS).replace("%ROADS%", ROADS).replace("%VBX%", f"{MINX:.0f}").replace("%VBW%", f"{VBW:.0f}").replace("</", "<\\/"))
     head = ""

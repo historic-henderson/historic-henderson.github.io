@@ -13,6 +13,7 @@ The live site is https://historic-henderson.github.io/. It is served by GitHub P
 | `source/tour_data_main1.py`, `tour_data_main2.py` | Main Street stops (M1–M25). |
 | `source/tour_data_beyond.py` | Beyond Main stops (B1–B10), plus the welcome and closing narration. |
 | `source/tour_data_homes.py` | Historic Homes (H1–H15). |
+| `source/visit_info.py` | The "Plan your visit" page: time per walk, parking, restrooms, getting around, events. |
 | `source/tour.py` | Puts the sections together. `SAY` holds pronunciations for the narrator, such as Schuette's → "Shooties". |
 | `source/make_site.py` | Builds `index.html` and `sw.js` in the repository root. |
 | `source/make_audio.py` | Records narration with Kokoro TTS. |

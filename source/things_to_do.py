@@ -14,6 +14,14 @@ THINGS = [
    dict(name="Henderson Wine & Spirits", what="Wine, beer and spirits.", where="503 Main St", stop="503-main"),
    dict(name="Henderson Hardware", what="Hometown hardware store.", where="527 Main St", stop="527-main"),
    dict(name="Evolution Shirts", what="Screen printing and embroidery; Henderson shirts.", where="307 Main St", stop="307-main"),
+   dict(name="VCI Tattoo", what="A souvenir to last a lifetime.", where="506 Main St", stop="506-main"),
+ ]),
+ ("Relax & recharge", [
+   dict(name="Henderson Healing Hub", what="Massage, sauna, yoga, acupuncture and tinctures.", where="522 Main St", stop="522-main"),
+ ]),
+ ("Banks & ATMs", [
+   dict(name="First State Bank", what="Bank with an ATM.", where="239 Main St", stop="239-main"),
+   dict(name="HomeTown Bank", what="Bank with an ATM.", where="409 Main St", stop="409-main"),
  ]),
  ("Museums & history", [
    dict(name="Sibley County Historical Museum", what="The 1884 Poehler House and the Didra log cabin. Volunteer-run, so call ahead: 507-248-3434.", where="700 Main St", stop="700-main"),

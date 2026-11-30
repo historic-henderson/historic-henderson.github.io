@@ -1,0 +1,155 @@
+# Henderson walking tour v3 — Main Street, part 2 (Fifth Street to the west end).
+from tour_data_main1 import T
+
+MAIN2 = [
+ dict(slug="500-main", name="The Gerken Building", addr="500–502 Main St", built="1893", where="North side, NW corner of Main & Fifth",
+  today=T("Henderson Post Office (500 Main)", "U.S. Post Office", "Mail a postcard home from one of Main Street's oldest storefronts.", "507-248-3636"),
+  script=[
+   "This is the Gerken Building, at 500 and 502 Main. Look up for the name and the year, 1893, on the front.",
+   "John Gerken came to Henderson in 1861 with a Union wagon train, about two hundred wagons strong, out of Missouri. He was a wagonmaker, served in the Union Army, and opened his own shop here in 1869. In 1893 he put up this brick building.",
+   "Walk around to the west wall and look up. You can still read a painted sign: John Gerken Saloon, and an ad for Bull Durham tobacco. It was repainted in 1990.",
+   "Gerken's saloon was called the Palace. It had a music box, and a collection of stuffed animals on display. In 1901 the neighbors complained about the noise. The Palace had a rival a few doors west, and that rival had live animals. More on that at 522.",
+   "From 1911 to 1958, Henderson's telephone office was upstairs. The operator had a view of Main Street, and people simply asked her to ring Mabel. On a party line, you might even hear the neighbor's dog barking. Dr. Traxler, Henderson's last resident physician, also practiced here, from 1916 to 1960. He made calls by buggy in his early years, and he was known to tear up the bills of patients who couldn't pay.",
+   "This corner had saloons before Gerken, too, including a billiard hall, the Sibley County Saloon in 1878, and a cigar factory in 1893. In 1919 it became the Corner Restaurant, which held a raccoon roast in 1920. The west half was a hardware store from 1897 to 1960. A Henderson hardware man invented the Home Comfort Bread Box here, and the store sold General Electric refrigerators that stood on legs. The power company had its office here in 1931. Later came cafés, including Kay's Kitchen and the Valley Inn.",
+   "Since 1967, the post office has been at 500 Main. And you'll meet John Gerken again on the Historic Homes walk, at his 1886 house on North Fifth Street.",
+  ],
+  nxt="Cross Main Street to the old bank on the southwest corner, 501 Main."),
+
+ dict(slug="501-main", name="The Old Bank", addr="501 Main St", built="1874–75", where="South side, SW corner of Main & Fifth",
+  today=T("1993 & Company", "Shop & event space"),
+  script=[
+   "You're at 501 Main, Henderson's first bank.",
+   "In 1874, Thomas Welch moved an old store off this corner to make room, and in January of 1875 the bank opened in a new brick building with an iron front. Its proud owners compared its strength to the Rock of Gibraltar and the Pyramids.",
+   "Thomas Welch was born in Ireland. He became a state senator and served on the school board for twenty-five years. When he died in 1893, his funeral was held in the courthouse, and six or seven hundred people came.",
+   "The bank had its share of drama. In 1877, a clerk ran off with money and was chased all the way to Boston. In 1884, the paper reported a robbery that turned out to involve a dog. And in 1896 the bank installed an alarm, with the promise that this will shock the robbers.",
+   "The bank was remodeled in 1906, and some of those fixtures are now at the museum. In 1933, during the Depression, banks merged, and this remained, as one writer put it, a logical place for a bank. It stayed until 1978, when it moved to 409 Main.",
+   "Upstairs, from 1899 to 1942, was the office of the Henderson Independent newspaper. When it moved, the press was too big for the stairs, so it went out through a window.",
+   "After the bank, the building held Valley Antiques starting in 1979, Valley Western Wear from 1983 to 1992, and the HeArt of Henderson. Today it's 1993 and Company.",
+  ],
+  nxt="Walk a few steps west along the south side to 503 Main."),
+
+ dict(slug="503-main", name="The Opera House Block", addr="503–507 Main St", built="1870s–1894", where="South side of Main, between Fifth & Sixth",
+  today=T("Henderson Wine & Spirits (503) · 505 & 507 vacant", "Wine, beer & spirits"),
+  script=[
+   "These storefronts, 503 to 507 Main, have changed hands more times than almost any on the street.",
+   "At 503 and 505, the Jacobs saloon and music hall opened in 1875. A druggist followed, then the Oberst saloon in 1885, and in 1886 the Brahs Opera House Saloon, which ran until 1918. Upstairs was the opera house itself, where traveling shows, concerts and dances came to town. In 1895 the building got Henderson's first elevator.",
+   "After the saloon came the Verdi Sweet Shop around 1923, the Verdi Theatre in 1924, the City Pool Hall in 1925, Schrader's in 1938, Tappy's in 1940, a supply store, and Rode's Bakery in 1952. Bernice's Hair Fashions ran from 1965 to 1984, and the E and E Café opened in 1966. Then came Hasky's, dental offices, a law office, and Closing The Gap, a Henderson company that helps people with disabilities use computers. Most recently, 505 was the Ridgeview clinic. It's closed and empty now. Today 503 is Henderson Wine and Spirits.",
+   "Next door, 507 started as a wooden store built by the Blasing family in 1887. In 1894 it was replaced by the brick building by Jansen. Watch for that old wooden store again on the Historic Homes walk, because it was moved, not torn down. The brick building became a confectionery, then Guilbert's in 1902, which sold postcards of Henderson in 1908. From 1911 to 1933 it was the Farmers and Merchants Bank, with an office and a cigar maker upstairs. Then came a restaurant, Hottinger's, and from 1940, Lieske Plumbing, which put on a new front in 1959. Later it held Bert and Jerry's and a law office.",
+   "For years 507 was also the home of the Henderson Independent, until the paper moved next door to 511. Today 507 is vacant.",
+  ],
+  nxt="Look across Main to the north side, at the row from 506 to 518 Main."),
+
+ dict(slug="506-main", name="The Business Block", addr="506–518 Main St", built="1900s", where="North side of Main, between Fifth & Sixth",
+  today=T("River Bottom Tavern & Brewhouse (514) · event hall (518) · VCI Tattoo (506)", "Restaurant, bar & event space", "", "507-805-1300"),
+  script=[
+   "This row on the north side, from 506 to 518, appears on a 1909 postcard labeled Business Block. Let's go building by building.",
+   "Start at 506, the smallest building in the historic district. It began as an express office somewhere else in town, and in 1903 barber Fred Johnson moved it here. It became his White Front Barber Shop, with a rack of customers' own shaving mugs. Sunday mornings were the busy time. Lee Geronime took over in 1936, and in 1948 gave free haircuts to the champion fisherman. Later it was a home, the Picket Fence boutique, and today, VCI Tattoo.",
+   "At 510, an empty lot became the Schrupp Mercantile in 1914, then Schultz Brothers and the Fairway store. Later came the Legion, then a string of bars and restaurants: the Brass Top, Hog Wild, the RoadHaus, and now River Bottom.",
+   "514 is the Blasing Building, and it holds a whole family's story. The Blasings arrived in 1854, when there were about three log houses here. A. F. Blasing was a tailor whose sign promised Fits Guaranteed, later a jeweler, and in 1894 he opened the town's first laundry. Theodore Blasing opened a drugstore in 1887, and by 1896 it had a soda fountain and a long-distance telephone. In 1894, the paper announced that people could now say Hello to St. Paul. A. C. Blasing was the first central, the switchboard operator. The family built this building in 1900, for about two thousand dollars, with the switchboard and a little lending library inside. Henry Blasing rode an early bicycle in 1885, and in 1892 the family sold Columbia bicycles. They sold the building in 1930. It became Bender's, then Jack Spratt's, Frenchie's, the Legion Club, and today, the River Bottom bar.",
+   "At 518, the McClellan House hotel opened in 1856. In its early days, prisoners were sometimes kept in its rooms, and in 1892 it had a peacock. It burned in 1894. The Maeder harness shop came next, and burned in 1910. Then Judge Maeder and J. J. Lynch sold International Harvester equipment here, and held a Spreader Day on July 31st, 1915. Later came a quick-lunch counter, a produce dealer, and Henderson Egg and Poultry in 1952, which shipped up to fourteen hundred cases of eggs a week. In 1978 the Legion Hall was dedicated here. It burned in February of 1993. Today it's River Bottom's event hall.",
+   "One more thing. Early in the 1900s, the first automobiles started rolling down this street. Today, Henderson's Roll-In car show brings them back every summer.",
+  ],
+  nxt="Look back across Main to the south side, at 511 and 515 Main."),
+
+ dict(slug="511-main", name="The Newspaper & the Meat Markets", addr="511–515 Main St", built="1960 & newer", where="South side of Main, between Fifth & Sixth",
+  today=T("Henderson Independent (511) · Henderson Classical Glass (515)", "Newspaper · stained-glass studio & gifts", "", "612-290-8701"),
+  script=[
+   "You're at 511 and 515 Main.",
+   "At 511, a saloon run by the Kill family stood here in the 1890s, then a machinery dealer in 1906. In 1911 the Stoner family opened a confectionery, and from 1934 Arvilla Stoner ran it. There was a soda fountain, a candy case, and twisted-wire chairs. Arvilla's mother, who was bedridden, wrote poetry, and a dentist worked upstairs.",
+   "In February of 1960, a fire swept through. Arvilla escaped barefoot. The building was rebuilt that same year, as the one-story building you see. After Arvilla died in 1977, it became the headquarters of the American Pig Development Company in 1982, and in 1991 the law office of Nelson and Jones, which kept law books dating back to 1882. Alison Jones was the first woman lawyer in Sibley County. Today it's the home of the Henderson Independent, which bought the building and moved here from next door.",
+   "At 515, there was a meat market on this spot for about a hundred years. Grunwald came first, then the City Meat Market, which offered free delivery in 1884 and had a spray-fountain showcase by 1898. From 1911 to 1951 Maurer ran it, with a sign that read Please do not ask for credit. Then came Johnny's, which had a smokehouse fire in 1958. The 1960 fire took this building too, an old Poehler store that had been moved here in 1874. The Sanitary Meat Market opened in October of 1960 and ran until 1982. After that came Hagen's Furniture Renewal, then a newer building, and today Henderson Classical Glass.",
+   "The parking lot nearby was likely the site of Kuncke's Furniture. Kuncke was the town's first undertaker, and in 1885 bought a four-hundred-dollar glass-sided hearse. The store also sold German spinning wheels, and later held a hatchery. It was torn down in 1966.",
+  ],
+  nxt="Cross to the north side to 522 Main, the building with the mural on its east wall."),
+
+ dict(slug="522-main", name="The Saloon with the Deer", addr="522 Main St", built="c. 1880", where="North side of Main, between Fifth & Sixth",
+  today=T("Henderson Healing Hub", "Wellness center", "", "507-868-0053"),
+  script=[
+   "This is 522 Main.",
+   "It started in 1873 as the Grassinger meat market. Around 1880 it became a brick saloon. The Bosel brothers ran it with a lunch counter, and then John Mohre took over. In 1905, to compete with the Palace saloon up the street, with its stuffed animals, Mohre kept live deer and quail. This building appears in the 1909 Business Block postcard.",
+   "Prohibition closed the saloon in 1919. After it ended, it became a liquor store in 1934, and in 1941 the Happy Hour Liquor Store, with a neon sign. In 1948 Henderson had a big fight over liquor. The council meeting was moved to the Brahs Hall to get away from the Friday-night roller skaters, and that night, angry voices competed with crashes of thunder outside. The city bought this building for fourteen thousand dollars and ran it as the Municipal Liquor Store until 1952.",
+   "Then came the Happy Hour tavern, and in 1971, the Tigers Lair Teen Center. After that, a parade of cafés: the Valley Café, the Second Generation Café, the River Valley Belle, and the Bittersweet Café. Today it's the Henderson Healing Hub.",
+   "Before you go, look at the east wall for the mural of Prince.",
+  ],
+  nxt="Cross to the south side, to Charlie's at 523 Main."),
+
+ dict(slug="523-main", name="Charlie's & the Last Public Liquor Store", addr="523 Main St", built="1906", where="South side of Main, between Fifth & Sixth",
+  today=T("Charlie's Bar", "Neighborhood bar", "", "507-248-3203"),
+  script=[
+   "You're at Charlie's, at 523 Main. August Semrow built this one-story brick building in 1906.",
+   "It was first the Model Saloon, run by the Geib brothers, then The Grand in 1910. In 1911 it became Semrow's harness shop, which also sold trunks and satchels. In 1931 the Heinz family opened a pool hall, added beer in 1933, and liquor in 1935. A photo from 1935 shows the shelves inside the liquor store.",
+   "By 1941 the old icehouse was obsolete. From 1946 to 1952 this was a 3.2 beer tavern, run first by Mr. Heinz and then by his widow, Anna. On V-J night in 1945, when World War Two ended, someone rode down Main Street on horseback to celebrate.",
+   "From 1952 to 1985, this was Henderson's Municipal Liquor Store. One night its five-hundred-pound safe disappeared. It was found nine miles east, by a milk truck driver.",
+   "Then came Neisen's in 1985, Ehlers' from 1987 to 1992, Neisen's again, and today, Charlie's.",
+   "Next door to the east once stood the Geib Brothers' New Saloon, gone by 1937. In 1989 that spot became Captain M. R. Bly's Bait Shop, named with family initials and a brother's boat. Bait has a long history here. Fishermen once dug worms under the flour mill's hot steam spout, before the frost was out of the ground.",
+  ],
+  nxt="Cross to the north side, to the long brick building at 526 Main."),
+
+ dict(slug="526-main", name="H. Poehler & Co.", addr="526 Main St", built="1872 & 1877", where="North side of Main, between Fifth & Sixth",
+  today=T("Healthcare Academy", "Healthcare training"),
+  script=[
+   "This is the Poehler building, at 526 Main.",
+   "Henry Poehler arrived in Henderson on August 22nd, 1854, his twenty-first birthday. That day he took charge of Joseph R. Brown's store. Brown sold him the business for five hundred dollars, which, as the story goes, he took out in trade. He went on to be postmaster, a state legislator, mayor, and a member of the U.S. Congress, from 1879 to 1881.",
+   "The Poehler store moved more than once. There was a trading post in 1853, and the 1857 store at Main and Third. Then the family built here, the west half in 1872 and the east half in 1877. Look up at the cornice. The store traded in produce, furs and hides, and had a warehouse down by the riverfront. The Poehler family ran it for sixty-one years. Upstairs was Poehler's Hall. The Independent newspaper worked up there from 1885 to 1893, and the telegraph office was in the back. In 1897 the store had twenty electric light bulbs, a big deal at the time.",
+   "In 1916 the building became the Henderson Mercantile, The Farmers Store. In 1929 a wall was removed and a tin ceiling put in, and in 1938 the building was painted yellow. Later it was a supermarket. When it closed in January of 1967, it marked a hundred and fourteen years of storekeeping, counting back to Joseph Brown's store of 1853.",
+   "Uncle Bud's furniture came in 1970. In 1988 it became headquarters for Lieske Genetics. Ron Lieske once took Ed, his eight-hundred-forty-pound boar, on The Tonight Show, in 1980. Today it's home to Healthcare Academy.",
+  ],
+  nxt="Cross to the south side, to Henderson Hardware at 527 Main."),
+
+ dict(slug="527-main", name="The Doctor's Office & the Hardware Store", addr="527 Main St", built="1906", where="South side of Main, between Fifth & Sixth",
+  today=T("Henderson Hardware", "Hardware store"),
+  script=[
+   "You're at Henderson Hardware, at 527 Main.",
+   "On this spot stood the office of Dr. Hypolite Seigneuret, one of Henderson's most remarkable early residents. Born in France and educated in Paris in medicine and law, he fled into exile in 1848, by way of the island of Jersey, and came to Henderson in 1854. Oddly, the 1857 census listed him as a painter. In 1872 he vaccinated five hundred children. On July 4th, 1876, for the nation's hundredth birthday, he read the first history of Sibley County. In 1887 he announced he'd no longer make winter house calls. His office burned in 1877 and was rebuilt, and he died in 1899.",
+   "In 1906 the Wiest family built this building as the Farmers' Home saloon. They called it the swellest in the valley. Look for the 1906 date stone. During Prohibition it became a soft-drink emporium, then the Princess Restaurant in 1927. In 1928, one customer worked the slot machine with a nickel tied to a linen thread, pulling it back out after every play while his buddies blocked the boss's view. In 1935 it was Laabs', with a one-armed bandit, and in 1938 Callahan's Harp Bar, with string music. When Mill Creek flooded, the WPA built a spillway.",
+   "In 1941 it became a Gamble store, and in 1946, Coast to Coast. Don and Vivian Bender bought it in 1955, and Tom and LaDonna Bender took over in 1981. It was called an old-fashioned place to shop. It became True Value in 2000. The Wiese family took over in 2023, and on May 31st, 2025, the Willaert family bought it and renamed it Henderson Hardware.",
+  ],
+  nxt="Walk to the corner of Main and Sixth, to the Corner Cup at 529 Main."),
+
+ dict(slug="529-main", name="The Corner Cup Corner", addr="529 Main St", built="1937 (likely)", where="South side, SE corner of Main & Sixth",
+  today=T("Corner Cup", "Coffee shop"),
+  script=[
+   "This is the corner of Main and Sixth, at 529 Main.",
+   "In 1885 the Little Gem saloon stood here, followed by Stiehm's, and in 1896, Wiest's Farmers' Home. It offered free hot lunches, and once, during district court, it served a hundred rabbits as hasenpfeffer, a German rabbit stew.",
+   "Later came a produce dealer, J. J. Lynch, in 1908. In 1926 an oil station went up, with tile by Foltz. It became the Henderson Oil Company in 1928, and in 1930 its owner, John Bredemus, called a meeting on August 30th that started Sauerkraut Days. You'll hear more about that at Bender Park.",
+   "That first station was torn down in 1937, and Simmer's Super Service went up, most likely the building you see today. Then came a long line of gas stations: the Steckmans' D-X in 1938, Kunz Oil in 1941, Gordy's 66 in 1959, Triple A in 1967, and from 1978, Reinhardt Valley Service, selling Midland. Then Wingnut Welding moved in, before moving to Main and Third. Today, it's the Corner Cup.",
+  ],
+  nxt="Cross Sixth Street and walk the south side of the 600 block."),
+
+ dict(slug="600-block", name="The Lost 600 Block & St. Paul's", addr="609–621 Main St", built="1868–1905", where="South side of Main, between Sixth & Seventh",
+  today=T("S&J Majestic Soaps (609) · Anderson Brothers Construction (617) · St. Paul's UCC", "Businesses & church"),
+  script=[
+   "You're on the south side of the 600 block. Some of the buildings that once stood here are gone, so this stop is part history, part imagination.",
+   "The church lot was once the site of the Wolf building, built in 1886 for Wolf and Weber. Helena Wolf was Henderson's last milliner, making hats for forty-four years. People said she could make any hat look good. Upstairs were a dentist and Dr. Duclos. The Hottinger Café ran here until 1943, and later a dress shop, a dry cleaner and an electrician.",
+   "Beside it stood the Timm building, a saloon in the 1870s. In 1885 it had a bowling alley built out over Mill Creek. In 1905 the store advertised: horses and cattle taken in exchange for pianos. Around 1910 it was McCormick's meat market, and in 1920, a produce dealer who would buy anything, except black-legged chickens. A jeweler worked here from 1920 to 1950.",
+   "At 609, the Stucke brick building of 1889 held a harness shop, then the Lehmann harness and tire shop. In 1994 you could still see its faint sign. In 1962 it became a self-service laundry, with washes for fifteen cents and drying for a nickel. Today it's very likely the home of S and J Majestic Soaps. The driveway next door was the Peoples Meat Market in the 1890s.",
+   "At 617, C. Stucke traded land with the Methodists in 1875 and built a store in 1889. Look for C. Stucke 1889 on the front. It opened with a dance, and sold school books and folding stools. Upstairs, lodges met. It closed in 1931, then was a hatchery, a liquor store, the West End Tavern, an antique shop, a locksmith, and now Anderson Brothers Construction. Look for the framed Coca-Cola sign. At 621 a shoemaker once hung a boot sign. It's a house now.",
+   "St. Paul's United Church of Christ began in 1868, after a missionary walked here from Milwaukee. In 1888 it got a sixteen-hundred-pound bell that rang at dinner time, known as John Jacob's Bell. The brick church was built in 1905, and in 1991 it added a brass cross and a lit rose window.",
+  ],
+  nxt="Cross to the north side to the old courthouse at 600 Main."),
+
+ dict(slug="600-main", name="The 1879 Sibley County Courthouse", addr="600 Main St", built="1879", where="North side, NW corner of Main & Sixth",
+  today=T("Henderson City Hall & J. R. Brown Minnesota River Center", "City offices & exhibits upstairs", "", "507-248-3234"),
+  script=[
+   "This is the 1879 Sibley County Courthouse, at 600 Main.",
+   "In the 1860s this was a lumberyard, stocked with pine brought by riverboat. Until 1879, the county used Henry Poehler's old store at Main and Third as its courthouse. Then this Italianate courthouse went up, built of local Mattei brick, from the brickyard now under the levee. It once had a cupola on top, gone by 1960. In 1881 a telegraph was installed in the county auditor's office. And in 1893, Thomas Welch's funeral was held here.",
+   "In 1901, the only execution ever carried out by a Sibley County sheriff took place here. Ten years later, in 1911, a legislator from Gaylord, George MacKenzie, led the passage of the law that ended the death penalty in Minnesota.",
+   "In 1907 Henderson hosted the Old Settlers reunion here, with the governor, arches of leaves, and colored lights. But in 1915 the county seat moved to Gaylord. A booster's verse urged townspeople to stay positive anyway. That same year, the Women's Relief Corps put in the fountain out front. When it was new, its center jet threw water twenty feet into the air.",
+   "The city bought the building in 1916, and it became the Community Building. Over the years it was city hall, a roller rink in 1948, an outdoor movie spot, a fifth-grade classroom, a teen center, a Jaycees haunted house, the Cub Scouts' Pinewood Derby, and the Golden Age Center. In 1989, it served public meals for six weeks. In 1931 the town planted a permanent Christmas evergreen.",
+   "The brick jail of 1871 stood to the northwest. It later served as the city lockup, and it was burned as a fire drill in 1977. Sibley Estates East, the first apartment building in town, stands there now.",
+   "On the grounds, look for two memorials. One is to John Other Day, a Dakota man who led more than sixty settlers to safety during the U.S.-Dakota War of 1862. It was placed here in the 1920s. The other is a bust of Joseph R. Brown. Upstairs, the Joseph R. Brown Minnesota River Center has exhibits on Henderson's founder and the river.",
+  ],
+  nxt="Walk west on Main to the brick house at 700 Main, the museum. It's on the Historic Homes walk. Then continue to the Outpost at 781 Main."),
+
+ dict(slug="outpost", name="The Outpost", addr="781 Main St", built="1931", where="West end of Main Street",
+  today=T("The Outpost / Purdy & Co.", "Bike rentals & salon", "Cruisers and e-bikes, April–October.", "507-479-9827"),
+  script=[
+   "You've reached the west end of Main Street, at the Outpost, 781 Main.",
+   "In the ravine west of Main, Joseph R. Brown built the Ellendale mill in 1859. It burned in 1864. On the south side, at the west edge of town, the Poehlers had a grain warehouse, which later stored coffins and creamery supplies. Lightning set it on fire in August of 1921. The Poehler horse barn stood right on this spot.",
+   "In May of 1931, Boelter's service station opened here. It became a Texaco in 1933, and from 1934 to 1959 it was Teschie's Texaco. In twenty-five years, Teschie took exactly one one-week vacation. Other operators followed in the 1960s, then a painting business in 1994, and today, the Outpost and Purdy and Company. A 1940 photo shows the building with the same shape it has now.",
+   "This is a good place to talk bicycles. In 1892 a new bicycle cost a hundred thirty-five to a hundred fifty dollars, at a time when a man's suit cost ten. You could buy one on the installment plan. By 1897 there were bicycle races. And in 1903, a local cobbler built what he called a flying automobile, powered by simple natural air.",
+   "Nearby, the Riedler feed mill went up in 1926. It later became a contractor's shop and Hagen's Antiques. And in the late 1930s, when the highway was routed through town, the Hobeck house at the west end had to be moved. It stands today at 315 North Fifth.",
+   "From here, rent a bike and head for the Hummingbird Trail.",
+  ],
+  nxt="That's the end of Main Street. Head back east to explore Beyond Main Street, or the Historic Homes."),
+]

@@ -8,6 +8,8 @@ from visit_info import VISIT
 from things_to_do import THINGS
 
 # Google Form pre-filled link; the stop is appended to it on each stop page.
+# GoatCounter account (anonymous, cookie-free visit counts): https://historic-henderson.goatcounter.com
+GOATCOUNTER = "historic-henderson"
 SUGGEST_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc1IK3muG_7dr9ydm2hE31c2ZPe62aEvZ38hz385lx1rSWHCQ/viewform?usp=pp_url&entry.371547179="
 TOWN = "Henderson, MN 56044"
 
@@ -186,7 +188,7 @@ function home(){
  h+=`<h2 class="sech">Before you go</h2><p class="secsub">A closing thought about Main Street.</p><ul class="list"><li><a href="#thanks"><span class="badge">♥</span><span><b>The Third Place</b><span class="sub">Closing story</span></span></a></li></ul>`;
  h+=foot();app.innerHTML=h;wire(w.audio);
 }
-function foot(){return `<p class="foot">Narration is AI-generated. History drawn from local newspapers and Henderson histories; business details change, so call ahead.${SUGGEST?` Spot a mistake or know more? <a href="${SUGGEST}" target="_blank" rel="noopener">Suggest a correction</a>.`:''}</p><div class="install" id="inst"><button class="btn secondary full" id="instb">Install this tour on your phone</button></div>`}
+function foot(){return `<p class="foot">Narration is AI-generated. History drawn from local newspapers and Henderson histories; business details change, so call ahead. Visits are counted anonymously, with no cookies.${SUGGEST?` Spot a mistake or know more? <a href="${SUGGEST}" target="_blank" rel="noopener">Suggest a correction</a>.`:''}</p><div class="install" id="inst"><button class="btn secondary full" id="instb">Install this tour on your phone</button></div>`}
 function thanks(){const t=EXTRA.thanks;app.innerHTML=topbar('')+`<div class="hero"><span class="badge">♥</span><div><div class="kicker">Closing story</div><h1>${esc(t.name)}</h1></div></div><div class="meta">&nbsp;</div>`+player(t.audio,t.name)+
  `<div class="card"><details><summary>Read the story</summary><div class="transcript">${t.script.map(p=>`<p>${esc(p)}</p>`).join('')}</div></details></div><div class="nav"><a class="btn primary full" href="#">All stops</a></div>`+foot();wire(t.audio)}
 function stop(s){
@@ -215,8 +217,11 @@ function todo(){app.innerHTML=topbar('do')+`<div class="kicker">While you're her
 function route(){
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==='map'||h.startsWith('map/'))mapView(h.split('/')[1]);else if(h==='thanks')thanks();else if(h==='visit')visit();else if(h==='do')todo();else if(by[h])stop(by[h]);else home();
- window.scrollTo(0,0);setupInstall();
+ window.scrollTo(0,0);setupInstall();track(h);
 }
+function track(h){try{const g=window.goatcounter;if(!g||!g.count)return;const key=(h||'home').split('/')[0];
+ const name=by[key]?by[key].code+' · '+by[key].name:({home:'Home',map:'Map',visit:'Plan your visit',do:'Things to do',thanks:'Closing story'}[key]||key);
+ g.count({path:'/'+key,title:name})}catch(e){}}
 let deferred=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;setupInstall()});
 function setupInstall(){const d=document.getElementById('inst');if(!d||!deferred)return;d.style.display='block';document.getElementById('instb').onclick=async()=>{deferred.prompt();deferred=null;d.style.display='none'}}
@@ -232,6 +237,9 @@ def page(pwa):
         head = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8A3A28">'
                 '<link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">')
         js += "\nif('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}"
+        if GOATCOUNTER:
+            head += (f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" data-goatcounter-settings=\'{{"no_onload":true}}\' '
+                     'async src="https://gc.zgo.at/count.js" onload="window.track&&track(decodeURIComponent(location.hash.slice(1)))"></script>')
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historic Henderson Walking Tour</title>

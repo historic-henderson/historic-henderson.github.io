@@ -44,6 +44,10 @@ Each stop is a `dict` with these fields:
 3. Rebuild the site: `python3 source/make_site.py`. This also gives `sw.js` a new cache name, so phones that installed the tour pick up the change.
 4. Commit and push to `main`. Then open the live stop and check it.
 
+## Visit counts
+
+The site counts visits with GoatCounter: anonymous, no cookies. Stats are at https://historic-henderson.goatcounter.com (Caitlin's account). Each stop counts as its own page (`/522-main`, titled with its code and name), along with `/home`, `/map`, `/visit` and `/do`. The account name is `GOATCOUNTER` in `source/make_site.py`.
+
 ## Content rules (keep these)
 
 - History must come from sources: Henderson newspapers, *Henderson Then and Now 1852–1994*, the Sibley County Historical Society, and National Register records.

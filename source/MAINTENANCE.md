@@ -40,7 +40,7 @@ Each stop is a `dict` with these fields:
    curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
    cd <repo> && python3 source/make_audio.py <slug>
    ```
-   The voice is `af_heart` at speed 0.95, with loudness normalized to -16 LUFS. Add any new hard-to-say local names to `SAY` in `source/tour.py`.
+   The voice is `af_heart` at speed 0.95, with loudness normalized to -16 LUFS. Add any new hard-to-say local names to `SAY` in `source/tour.py`. If respelling doesn't work, add the name to `PHON` in `source/make_audio.py` as exact sounds (IPA); Le Sueur, Mankato, Shakopee, Kasota and Pembina are set there, approved by Caitlin. `make_audio.py` also spells out Dr., Mr., Mrs. and St. and drops the periods in initials, so the narrator doesn't pause mid-name.
 3. Rebuild the site: `python3 source/make_site.py`. This also gives `sw.js` a new cache name, so phones that installed the tour pick up the change.
 4. Commit and push to `main`. Then open the live stop and check it.
 
